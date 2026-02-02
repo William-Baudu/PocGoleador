@@ -3,10 +3,11 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Swords, Users, Play } from "lucide-react";
+import { ArrowLeft, Swords, Users, Play, AlertTriangle } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { generateRoomCode } from "@/lib/utils";
+import { isSupabaseConfigured } from "@/lib/supabase";
 
 export default function DuelLobbyPage() {
   const router = useRouter();
@@ -79,6 +80,21 @@ export default function DuelLobbyPage() {
           <p className="text-dark-400">Affronte un ami en temps réel</p>
         </div>
 
+        {/* Warning if Supabase not configured */}
+        {!isSupabaseConfigured && (
+          <div className="glass rounded-2xl p-4 mb-6 border border-gold-500/50 bg-gold-500/10">
+            <div className="flex items-start gap-3">
+              <AlertTriangle className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" />
+              <div>
+                <p className="text-gold-400 font-medium text-sm">Mode Duel non disponible</p>
+                <p className="text-dark-400 text-sm mt-1">
+                  Le temps réel nécessite Supabase. Essaie le mode Solo !
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Player name input */}
         <div className="glass rounded-2xl p-6 mb-6">
           <label className="block text-sm text-dark-400 mb-2">Ton pseudo</label>
@@ -103,6 +119,7 @@ export default function DuelLobbyPage() {
               variant="gold"
               size="lg"
               className="w-full"
+              disabled={!isSupabaseConfigured}
             >
               <Play className="w-5 h-5 mr-2" />
               Créer une partie
@@ -122,6 +139,7 @@ export default function DuelLobbyPage() {
               variant="secondary"
               size="lg"
               className="w-full"
+              disabled={!isSupabaseConfigured}
             >
               <Users className="w-5 h-5 mr-2" />
               Rejoindre une partie

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback, useRef } from "react";
-import { supabase } from "@/lib/supabase";
+import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { getRandomQuestions, Question } from "@/lib/questions";
 import { RealtimeChannel } from "@supabase/supabase-js";
 
@@ -194,6 +194,10 @@ export function useRealtimeDuel(roomCode: string, playerInfo: { name: string; is
     const isHost = playerInfo?.isHost;
 
     if (!playerName) return;
+    if (!supabase) {
+      setError("Mode duel non disponible (Supabase non configuré)");
+      return;
+    }
 
     const channel = supabase.channel(`duel:${roomCode}`, {
       config: {
