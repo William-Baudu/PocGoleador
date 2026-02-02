@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+.next/
+out/
+build/
+dist/
+target/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Java/Spring Boot
+*.jar
+*.war
+*.class
+.gradle/
+
+# Test coverage
+coverage/
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
